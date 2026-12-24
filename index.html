@@ -1,0 +1,1230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jacqueline | Professional Portfolio</title>
+
+    <style>
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e9edf2;
+    color: #333;
+}
+
+h1 {
+    color: #23384d;
+}
+
+h3 {
+    color: #23384d;
+    font-size: 17px;
+}
+
+p, li {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   DASHBOARD LAYOUT
+================================= */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =================================
+   NAVIGATION SIDEBAR
+================================= */
+
+.dashboard-nav {
+    width: 250px;
+    flex-shrink: 0;
+    background: #23384d;
+    color: white;
+    padding: 25px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+
+/* =================================
+   PROFILE SECTION
+================================= */
+
+.profile {
+    text-align: center;
+    padding: 10px 0 25px;
+    border-bottom: 1px solid #698096;
+}
+
+.profile img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+}
+
+.profile h2 {
+    font-size: 22px;
+    margin: 15px 0 5px;
+}
+
+.profile p {
+    color: #c7d5e4;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* =================================
+   NAVIGATION LINKS
+================================= */
+
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    display: block;
+    color: #e4ecf5;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin: 5px 0;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background: #45627d;
+    color: white;
+    padding-left: 20px;
+}
+
+
+/* =================================
+   PRINT BUTTON
+================================= */
+
+button {
+    background: white;
+    color: #23384d;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #dce6ef;
+}
+
+.print-btn {
+    margin-top: 20px;
+    width: 100%;
+}
+
+
+/* HIDE MOBILE BUTTON ON DESKTOP */
+
+.menu-toggle {
+    display: none;
+}
+
+
+/* =================================
+   MAIN WORKSPACE
+================================= */
+
+.workspace {
+    flex: 1;
+    min-width: 0;
+    max-width: 1500px;
+    padding: 35px;
+}
+
+
+/* =================================
+   DASHBOARD HEADER
+================================= */
+
+.dashboard-header {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #dce4ed;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-header h1 {
+    color: #23384d;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.dashboard-header h2 {
+    font-size: 21px;
+    color: #53677b;
+}
+
+.dashboard-header p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.dashboard-header p:first-child {
+    color: #718096;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.status {
+    background: #e1f1e6;
+    color: #38774d;
+    font-size: 12px;
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+
+/* =================================
+   OVERVIEW CARDS
+================================= */
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.overview-card {
+    background: white;
+    border: 1px solid #dce4ed;
+    border-radius: 12px;
+    padding: 20px;
+    border-top: 4px solid #23384d;
+    box-shadow: 0 4px 15px #00000006;
+    transition: 0.3s;
+}
+
+.overview-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000010;
+}
+
+.overview-card p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+.overview-card h2 {
+    color: #23384d;
+    font-size: 24px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.overview-card span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* =================================
+   PORTFOLIO LAYOUT
+================================= */
+
+.portfolio {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+
+/* =================================
+   MAIN CONTENT GRID
+================================= */
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Profile and Career Objective full width */
+
+.content section:first-of-type,
+.content section:last-of-type {
+    grid-column: 1 / -1;
+}
+
+
+/* =================================
+   INFORMATION CARDS
+================================= */
+
+section {
+    background: white;
+    border: 1px solid #dce4ed;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000006;
+    transition: 0.3s;
+}
+
+section:hover {
+    box-shadow: 0 8px 20px #00000010;
+}
+
+.content h2 {
+    color: #23384d;
+    font-size: 22px;
+    border-bottom: 2px solid #e9edf2;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.content p,
+.content li {
+    color: #53677b;
+}
+
+.date {
+    color: #718096;
+    font-size: 13px;
+}
+
+
+/* =================================
+   CONTACT, SKILLS AND LANGUAGES
+================================= */
+
+.sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    background: white;
+    border: 1px solid #dce4ed;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 25px;
+    overflow-wrap: anywhere;
+}
+
+.sidebar h2 {
+    color: #23384d;
+    font-size: 19px;
+    border-bottom: 1px solid #dce4ed;
+    padding-bottom: 10px;
+}
+
+.sidebar p,
+.sidebar li {
+    color: #53677b;
+    font-size: 14px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #718096;
+    font-size: 13px;
+}
+
+
+/* HIDE PRINT ELEMENTS */
+
+.print-only {
+    display: none;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .dashboard-nav {
+        width: 210px;
+        padding: 20px 15px;
+    }
+
+    .workspace {
+        padding: 25px;
+    }
+
+    .overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .dashboard {
+        display: block;
+    }
+
+
+    /* Mobile Sidebar */
+
+    .dashboard-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        position: static;
+        padding: 15px;
+    }
+
+
+    /* Mobile Profile */
+
+    .profile {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 0;
+        border: none;
+        text-align: left;
+        flex: 1;
+    }
+
+    .profile img {
+        width: 45px;
+        height: 45px;
+        border-width: 2px;
+    }
+
+    .profile h2 {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .profile p {
+        display: none;
+    }
+
+
+    /* Hamburger Button */
+
+    .menu-toggle {
+        display: block;
+        padding: 8px 12px;
+        font-size: 20px;
+    }
+
+
+    /* Mobile Menu Links */
+
+    #navLinks {
+        display: none;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    #navLinks.active {
+        display: block;
+    }
+
+    #navLinks a {
+        padding: 12px;
+        margin: 5px 0;
+    }
+
+
+    /* Print Button */
+
+    .print-btn {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+
+    /* MAIN CONTENT */
+
+    .workspace {
+        padding: 15px;
+    }
+
+    .dashboard-header {
+        padding: 20px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 18px;
+    }
+
+    .overview {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .overview-card {
+        padding: 15px;
+    }
+
+    .overview-card h2 {
+        font-size: 20px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .content h2 {
+        font-size: 19px;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+}
+
+
+/* SMALL MOBILE PHONES */
+
+@media screen and (max-width: 400px) {
+
+    .overview-card h2 {
+        font-size: 17px;
+    }
+
+    .overview-card p,
+    .overview-card span {
+        font-size: 11px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* =================================
+   A4 PAPER SIZE
+================================= */
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+
+/* =================================
+   ORIGINAL TWO-COLUMN RESUME
+================================= */
+
+@media print {
+
+
+    /* Hide Dashboard Elements */
+
+    .dashboard-nav,
+    .dashboard-header,
+    .overview,
+    footer {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: #333;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .dashboard {
+        display: block;
+        min-height: 0;
+    }
+
+    .workspace {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+
+    /* A4 Page Dimensions */
+
+    .portfolio {
+        display: flex;
+        flex-direction: row;
+        width: 210mm;
+        min-height: 296mm;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+
+    /* ORIGINAL LEFT SIDEBAR */
+
+    .sidebar {
+        display: block;
+        width: 32%;
+        background: #23384d;
+        color: white;
+        padding: 7mm;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .sidebar img {
+        width: 35mm;
+        height: 35mm;
+        object-fit: cover;
+        border-radius: 50%;
+        margin: auto;
+    }
+
+    .sidebar h2 {
+        color: white;
+        font-size: 12pt;
+        border-bottom: 1px solid #8395a7;
+        padding-bottom: 4px;
+    }
+
+    .sidebar p,
+    .sidebar li {
+        color: white;
+        font-size: 9pt;
+        line-height: 1.3;
+    }
+
+
+    /* ORIGINAL RIGHT CONTENT */
+
+    .content {
+        display: block;
+        width: 68%;
+        padding: 7mm;
+    }
+
+    .content h1 {
+        color: #23384d;
+        font-size: 21pt;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .content h2 {
+        color: #23384d;
+        font-size: 11pt;
+        border-bottom: 2px solid #23384d;
+        margin: 10px 0 5px;
+        padding-bottom: 3px;
+    }
+
+    h3 {
+        font-size: 10pt;
+        margin: 4px 0;
+    }
+
+    section {
+        background: white;
+        padding: 0;
+        margin-bottom: 10px;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        transform: none !important;
+    }
+
+    p, li,
+    .content p,
+    .content li {
+        color: #333;
+        font-size: 9pt;
+        line-height: 1.3;
+    }
+
+    .sidebar p,
+    .sidebar li {
+        color: white;
+    }
+
+    p, ul {
+        margin: 4px 0;
+    }
+
+    ul {
+        padding-left: 18px;
+    }
+
+    .date {
+        color: #718096;
+        font-size: 8.5pt;
+    }
+
+}
+    </style>
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+
+        <!-- ======================
+             NAVIGATION SIDEBAR
+        ======================= -->
+
+        <aside class="dashboard-nav">
+
+
+            <!-- Profile -->
+
+            <div class="profile">
+
+                <img src="img/selfie resume contoh ak.jpg"
+                     alt="My Profile Picture">
+
+                <h2>Jacqueline</h2>
+
+                <p>IT & Networking</p>
+
+            </div>
+
+
+            <!-- Mobile Menu Button -->
+
+            <button class="menu-toggle"
+                    id="menuButton"
+                    onclick="toggleMenu()"
+                    aria-label="Toggle navigation"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+
+                ☰
+
+            </button>
+
+
+            <!-- Navigation Links -->
+
+            <nav id="navLinks">
+
+                <a href="#home">Overview</a>
+
+                <a href="#about">About Me</a>
+
+                <a href="#education">Education</a>
+
+                <a href="#experience">Experience</a>
+
+                <a href="#skills">Skills</a>
+
+                <a href="#projects">Projects</a>
+
+                <a href="#achievements">Achievements</a>
+
+                <a href="#contact">Contact</a>
+
+            </nav>
+
+
+            <!-- Print Button -->
+
+            <button class="print-btn" onclick="window.print()">
+
+                Print Résumé
+
+            </button>
+
+        </aside>
+
+
+        <!-- ======================
+             MAIN DASHBOARD
+        ======================= -->
+
+        <main class="workspace">
+
+
+            <!-- WELCOME SECTION -->
+
+            <header class="dashboard-header" id="home">
+
+                <div>
+
+                    <p>PROFESSIONAL PORTFOLIO</p>
+
+                    <h1>Welcome to my portfolio.</h1>
+
+                    <h2>Jacqueline Sylvester Tan</h2>
+
+                    <p>Information Technology | Networking</p>
+
+                </div>
+
+                <span class="status">
+
+                    IT Support Intern
+
+                </span>
+
+            </header>
+
+
+            <!-- OVERVIEW CARDS -->
+
+            <div class="overview">
+
+                <div class="overview-card">
+
+                    <p>Academic Performance</p>
+
+                    <h2>3.80</h2>
+
+                    <span>CGPA - Semester 4</span>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <p>Current Position</p>
+
+                    <h2>IT Intern</h2>
+
+                    <span>Politeknik Mukah</span>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <p>Achievement</p>
+
+                    <h2>Champion</h2>
+
+                    <span>Final Year Project Competition</span>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <p>Specialisation</p>
+
+                    <h2>Networking</h2>
+
+                    <span>Information Technology</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================
+                 PORTFOLIO CONTENT
+            ======================= -->
+
+            <div class="portfolio">
+
+
+                <!-- INFORMATION SIDEBAR -->
+
+                <div class="sidebar" id="contact">
+
+
+                    <!-- Picture for Printed Resume -->
+
+                    <img class="print-only"
+                         src="img/selfie resume contoh ak.jpg"
+                         alt="My Profile Picture">
+
+
+                    <!-- CONTACT -->
+
+                    <div>
+
+                        <h2>Contact</h2>
+
+                        <p>Email: your@email.com</p>
+
+                        <p>Phone: 01X-XXXXXXX</p>
+
+                        <p>Mukah, Sarawak, Malaysia</p>
+
+                    </div>
+
+
+                    <!-- TECHNICAL SKILLS -->
+
+                    <div id="skills">
+
+                        <h2>Technical Skills</h2>
+
+                        <ul>
+
+                            <li>Computer Networking</li>
+                            <li>Windows Server</li>
+                            <li>Linux</li>
+                            <li>Cisco Packet Tracer</li>
+                            <li>Wireshark</li>
+                            <li>HTML & CSS</li>
+                            <li>IT Support</li>
+                            <li>Microsoft Office</li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- SOFT SKILLS -->
+
+                    <div>
+
+                        <h2>Soft Skills</h2>
+
+                        <ul>
+
+                            <li>Communication</li>
+                            <li>Teamwork</li>
+                            <li>Problem-solving</li>
+                            <li>Time Management</li>
+                            <li>Adaptability</li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- LANGUAGES -->
+
+                    <div>
+
+                        <h2>Languages</h2>
+
+                        <p>English</p>
+                        <p>Bahasa Melayu</p>
+                        <p>Chinese</p>
+                        <p>Melanau</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MAIN CONTENT -->
+
+                <div class="content">
+
+
+                    <!-- Name for Printed Resume -->
+
+                    <div class="print-only">
+
+                        <h1>Jacqueline Sylvester Tan</h1>
+
+                        <p>
+                            Information Technology | Networking
+                        </p>
+
+                    </div>
+
+
+                    <!-- PROFESSIONAL SUMMARY -->
+
+                    <section id="about">
+
+                        <h2>Professional Summary</h2>
+
+                        <p>
+                            A motivated Diploma in Information
+                            Technology student specialising in
+                            Networking at Politeknik Mukah.
+
+                            Experienced in ICT technical support,
+                            computer troubleshooting, network
+                            maintenance and software installation.
+
+                            Eager to develop technical knowledge
+                            and contribute effectively within
+                            a professional IT environment.
+                        </p>
+
+                    </section>
+
+
+                    <!-- EDUCATION -->
+
+                    <section id="education">
+
+                        <h2>Education</h2>
+
+                        <h3>
+                            Diploma in Information Technology
+                        </h3>
+
+                        <p>Politeknik Mukah, Sarawak</p>
+
+                        <p class="date">2024 – Present</p>
+
+                        <p>Specialisation: Networking</p>
+
+                        <p>CGPA: 3.80 (Semester 4)</p>
+
+                    </section>
+
+
+                    <!-- EXPERIENCE -->
+
+                    <section id="experience">
+
+                        <h2>Professional Experience</h2>
+
+                        <h3>IT Support Intern</h3>
+
+                        <p>Politeknik Mukah, Sarawak</p>
+
+                        <p class="date">
+                            November 2026 – Present
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                Provide ICT technical support
+                                to staff and students.
+                            </li>
+
+                            <li>
+                                Troubleshoot computer hardware,
+                                printers and software issues.
+                            </li>
+
+                            <li>
+                                Monitor network equipment and
+                                telecommunication rooms.
+                            </li>
+
+                            <li>
+                                Install and configure software
+                                and ICT equipment.
+                            </li>
+
+                            <li>
+                                Assist with network connectivity
+                                and wireless network issues.
+                            </li>
+
+                        </ul>
+
+                    </section>
+
+
+                    <!-- PROJECTS -->
+
+                    <section id="projects">
+
+                        <h2>Academic Projects</h2>
+
+                        <h3>
+                            Smart Elderly Health Monitoring
+                            & Emergency Alert System
+                        </h3>
+
+                        <p class="date">
+                            Final Year Project – 2026
+                        </p>
+
+                        <p>
+                            An IoT-based system designed to monitor
+                            elderly health conditions, detect falls
+                            and provide emergency notifications
+                            through a web-based monitoring dashboard.
+                        </p>
+
+                        <p>
+
+                            <strong>Technologies:</strong>
+
+                            ESP32, Firebase, Arduino,
+                            HTML, CSS and JavaScript.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- ACHIEVEMENTS -->
+
+                    <section id="achievements">
+
+                        <h2>Achievements</h2>
+
+                        <ul>
+
+                            <li>
+                                Champion - Final Year Project
+                                Competition, Politeknik Mukah, 2026.
+                            </li>
+
+                            <li>
+                                Department Head's Award
+                                (Anugerah Ketua Jabatan) -
+                                every completed semester.
+                            </li>
+
+                        </ul>
+
+                    </section>
+
+
+                    <!-- CAREER OBJECTIVE -->
+
+                    <section>
+
+                        <h2>Career Objective</h2>
+
+                        <p>
+                            To pursue a career in information
+                            technology, particularly in computer
+                            networking, technical support and
+                            network administration, while continuously
+                            developing my technical knowledge
+                            and professional capabilities.
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <footer>
+
+                &copy; 2026 Jacqueline Sylvester Tan.
+                All Rights Reserved.
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FOR MOBILE MENU -->
+
+    <script>
+
+        function toggleMenu() {
+
+            const menu = document.getElementById("navLinks");
+            const button = document.getElementById("menuButton");
+
+            const isOpen = menu.classList.toggle("active");
+
+            button.textContent = isOpen ? "✕" : "☰";
+
+            button.setAttribute("aria-expanded", isOpen);
+
+        }
+
+
+        // Close menu after selecting a link
+
+        document.querySelectorAll("#navLinks a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                document.getElementById("navLinks")
+                    .classList.remove("active");
+
+                document.getElementById("menuButton")
+                    .textContent = "☰";
+
+                document.getElementById("menuButton")
+                    .setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
